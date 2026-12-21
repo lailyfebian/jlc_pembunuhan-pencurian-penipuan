@@ -12,7 +12,7 @@ h4,
 h5,
 h6 {
     /*font-family: "Poppins", sans-serif;*/
-}
+} 
  
 h2,
 h3,
@@ -4566,7 +4566,6 @@ button,
 /* ========================================
    JLC SERVICES SECTION
 ======================================== */
-
 .jlc-services-section {
     padding: 80px 20px;
     background: #FFFFFF;
@@ -4599,7 +4598,7 @@ button,
     margin-bottom: 10px;
 }
 
-.jlc-services-heading h2 {
+.jlc-services-heading h3 {
     color: #071B49;
     font-size: 36px;
     font-weight: 800;
@@ -4670,7 +4669,7 @@ button,
 .jlc-services-title h3 {
     color: #FFFFFF;
     font-family: 'Jakarta Sans', sans-serif;
-    font-size: 17px;
+    font-size: 16px !important;
     font-weight: 800;
     line-height: 1.4;
     margin: 0;
@@ -4860,7 +4859,7 @@ button,
         padding: 65px 20px;
     }
 
-    .jlc-services-heading h2 {
+    .jlc-services-heading h3 {
         font-size: 34px;
     }
 
@@ -4871,6 +4870,10 @@ button,
 
     .jlc-services-body {
         padding: 21px 19px;
+    }
+
+    .jlc-services-title h3 {
+        font-size: 16px !important;
     }
 
 }
@@ -4892,8 +4895,8 @@ button,
         text-align: left;
     }
 
-    .jlc-services-heading h2 {
-        font-size: 28px;
+    .jlc-services-heading h3 {
+        font-size: 22px;
     }
 
     .jlc-services-grid {
@@ -4907,7 +4910,8 @@ button,
     }
 
     .jlc-services-title h3 {
-        font-size: 16px;
+        font-size: 15px !important;
+        line-height: 1.4;
     }
 
     .jlc-services-icon {
@@ -4963,6 +4967,10 @@ button,
 
     .jlc-services-heading h2 {
         font-size: 26px;
+    }
+
+    .jlc-services-title h3 {
+        font-size: 15px !important;
     }
 
 }
@@ -5070,7 +5078,6 @@ button,
 /* ========================================
    CONTENT AREA
 ======================================== */
-
 .jlc-why-modern-content {
     min-width: 0;
 }
@@ -5137,7 +5144,7 @@ button,
     margin: 0 0 6px;
     color: #071B49;
     font-family: 'Jakarta Sans', sans-serif;
-    font-size: 17px;
+    font-size: 16px !important;
     font-weight: 800;
     line-height: 1.4;
 }
@@ -5344,6 +5351,10 @@ button,
         gap: 10px;
     }
 
+    .jlc-why-modern-item h3 {
+        font-size: 15px !important;
+    }
+
     .jlc-why-modern-item p {
         font-size: 13px;
     }
@@ -5419,7 +5430,8 @@ button,
     }
 
     .jlc-why-modern-item h3 {
-        font-size: 16px;
+        font-size: 14px !important;
+        line-height: 1.4;
     }
 
     .jlc-why-modern-item p {
@@ -5497,6 +5509,10 @@ button,
         font-size: 25px;
     }
 
+    .jlc-why-modern-item h3 {
+        font-size: 14px !important;
+    }
+
     .jlc-why-modern-item p {
         font-size: 13px;
     }
@@ -5506,7 +5522,6 @@ button,
     }
 
 }
-
 
 /* ========================================
    JLC CTA SECTION
@@ -8517,7 +8532,7 @@ button,
 
 }
 
-
+```css
 /* =========================================
    TESTIMONI JLC - MODERN EDITORIAL
 ========================================= */
@@ -8667,9 +8682,10 @@ button,
     min-width: 0;
 }
 
+/* NAMA CLIENT */
 .testimoni-jlc-client-info h3 {
-    font-family: 'Nunito', sans-serif;
-    font-size: 16px;
+    font-family: 'Nunito', sans-serif !important;
+    font-size: 16px !important;
     font-weight: 800;
     line-height: 1.4;
     color: #071B49;
@@ -8756,6 +8772,10 @@ button,
         grid-column: 1 / -1;
     }
 
+    .testimoni-jlc-client-info h3 {
+        font-size: 15px !important;
+    }
+
 }
 
 /* =========================================
@@ -8798,8 +8818,15 @@ button,
         height: 58px;
     }
 
+    /* NAMA CLIENT MOBILE */
     .testimoni-jlc-client-info h3 {
-        font-size: 15px;
+        font-size: 14px !important;
+        line-height: 1.4 !important;
+        margin-bottom: 4px;
+    }
+
+    .testimoni-jlc-client-info span {
+        font-size: 11px;
     }
 
     .testimoni-jlc-body {
@@ -9904,6 +9931,11 @@ button,
    NAVY - YELLOW - ORANGE
 ========================================= */
 
+
+/* =========================================
+   JLC GALLERY SECTION
+========================================= */
+
 .jlc-gallery-section {
     --primary: #071B49;
     --primary-light: #173B63;
@@ -9967,6 +9999,10 @@ button,
         0 0 0 75px rgba(244, 119, 0, .035) !important;
 }
 
+/* =========================================
+   CONTENT LAYER
+========================================= */
+
 .jlc-gallery-section .container-fluid {
     position: relative !important;
     z-index: 1 !important;
@@ -9994,13 +10030,9 @@ button,
     letter-spacing: 3px !important;
 }
 
-/*
-.gallery-eyebrow span {
-    width: 45px;
-    height: 2px;
-    background: #FFD51A;
-}
-*/
+/* =========================================
+   HEADING TITLE
+========================================= */
 
 .gallery-heading h2 {
     margin-bottom: 15px !important;
@@ -10038,6 +10070,7 @@ button,
     position: relative !important;
     width: 100% !important;
     overflow: hidden !important;
+    box-sizing: border-box !important;
 }
 
 .gallery-page {
@@ -10045,8 +10078,8 @@ button,
     flex: 0 0 100% !important;
     width: 100% !important;
     min-width: 100% !important;
+    box-sizing: border-box !important;
     opacity: 1 !important;
-    transform: translateX(0) !important;
 }
 
 .gallery-page.active {
@@ -10066,6 +10099,7 @@ button,
     grid-template-columns: repeat(12, 1fr) !important;
     grid-auto-rows: 110px !important;
     gap: 14px !important;
+    width: 100% !important;
 }
 
 .gallery-item {
@@ -10137,6 +10171,8 @@ button,
 }
 
 .page-dot {
+    display: block !important;
+    flex-shrink: 0 !important;
     width: 14px !important;
     height: 14px !important;
     border: none !important;
@@ -10144,7 +10180,11 @@ button,
     padding: 0 !important;
     background: #D0D5DD !important;
     cursor: pointer !important;
-    transition: .3s ease !important;
+    transition: all .3s ease !important;
+}
+
+.page-dot:hover {
+    background: #F47700 !important;
 }
 
 .page-dot.active {
@@ -10243,6 +10283,7 @@ button,
         font-size: 26px !important;
     }
 }
+
 
 /* =========================================
    SECTION LIST KOTA JLC

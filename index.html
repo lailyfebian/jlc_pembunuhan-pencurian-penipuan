@@ -290,7 +290,7 @@
         <!-- HEADING -->
         <div class="jlc-services-heading">
             <span class="jlc-services-label">Layanan Kami</span>
-            <h2>Lawyer Pengacara Pembunuhan, Pencurian & Penipuan</h2>
+            <h3>Lawyer Pengacara Pembunuhan, Pencurian & Penipuan</h3>
         </div>
 
         <div class="jlc-services-grid">
@@ -1674,355 +1674,782 @@
 
 
 
-    <!-- BOOTSTRAP JAVASCRIPT -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        
-        document.addEventListener('DOMContentLoaded', function () {
+    
+<!-- ========================================
+     BOOTSTRAP JAVASCRIPT
+======================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<!-- ========================================
+     JLC MAIN JAVASCRIPT
+======================================== -->
+
+<script>
+
+(function () {
+
+    'use strict';
+
+
+    /* ========================================
+       INITIALIZATION
+    ======================================== */
+
+    function initializeJLC() {
+
+
+        /* ========================================
+           1. MOBILE NAVBAR
+        ======================================== */
 
         const toggle = document.getElementById('jlcNavbarToggle');
         const menu = document.getElementById('jlcNavbarMenu');
         const dropdown = document.getElementById('jlcServiceDropdown');
 
-        if (!toggle || !menu || !dropdown) return;
+        if (toggle && menu) {
 
-        const dropdownToggle = dropdown.querySelector('.jlc-dropdown-toggle');
+            const dropdownToggle = dropdown
+                ? dropdown.querySelector('.jlc-dropdown-toggle')
+                : null;
 
-        // MOBILE NAVBAR
-        toggle.addEventListener('click', function () {
 
-            const isOpen = menu.classList.toggle('show');
+            // MOBILE NAVBAR TOGGLE
 
-            toggle.setAttribute('aria-expanded', isOpen);
+            toggle.addEventListener('click', function () {
 
-        });
+                const isOpen = menu.classList.toggle('show');
 
-        // DROPDOWN LAYANAN
-        dropdownToggle.addEventListener('click', function () {
+                toggle.setAttribute('aria-expanded', String(isOpen));
 
-            if (window.innerWidth <= 767) {
+            });
 
-                const isOpen = dropdown.classList.toggle('open');
 
-                dropdownToggle.setAttribute('aria-expanded', isOpen);
+            // DROPDOWN LAYANAN
+
+            if (dropdown && dropdownToggle) {
+
+                dropdownToggle.addEventListener('click', function (e) {
+
+                    if (window.innerWidth <= 767) {
+
+                        e.preventDefault();
+
+                        const isOpen = dropdown.classList.toggle('open');
+
+                        dropdownToggle.setAttribute(
+                            'aria-expanded',
+                            String(isOpen)
+                        );
+
+                    }
+
+                });
 
             }
 
-        });
 
-        // TUTUP MENU KETIKA LINK DIKLIK
-        menu.querySelectorAll('a').forEach(function (link) {
+            // TUTUP MENU KETIKA LINK DIKLIK
 
-            link.addEventListener('click', function () {
+            menu.querySelectorAll('a').forEach(function (link) {
 
-                if (window.innerWidth <= 767) {
+                link.addEventListener('click', function () {
+
+                    if (window.innerWidth <= 767) {
+
+                        menu.classList.remove('show');
+
+                        if (dropdown) {
+                            dropdown.classList.remove('open');
+                        }
+
+                        toggle.setAttribute('aria-expanded', 'false');
+
+                        if (dropdownToggle) {
+
+                            dropdownToggle.setAttribute(
+                                'aria-expanded',
+                                'false'
+                            );
+
+                        }
+
+                    }
+
+                });
+
+            });
+
+
+            // RESET NAVBAR KETIKA DESKTOP
+
+            window.addEventListener('resize', function () {
+
+                if (window.innerWidth > 767) {
 
                     menu.classList.remove('show');
-                    dropdown.classList.remove('open');
+
+                    if (dropdown) {
+                        dropdown.classList.remove('open');
+                    }
 
                     toggle.setAttribute('aria-expanded', 'false');
-                    dropdownToggle.setAttribute('aria-expanded', 'false');
+
+                    if (dropdownToggle) {
+
+                        dropdownToggle.setAttribute(
+                            'aria-expanded',
+                            'false'
+                        );
+
+                    }
 
                 }
 
             });
 
-        });
-
-    });
-
-    </script>
-
-    <script>
-        function animateValue(obj, start, end, duration) {
-            let startTimestamp = null;
-            const step = (timestamp) => {
-                if (!startTimestamp) startTimestamp = timestamp;
-                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                obj.innerHTML = Math.floor(progress * (end - start) + start);
-                if (progress < 1) {
-                    window.requestAnimationFrame(step);
-                }
-            };
-            window.requestAnimationFrame(step);
         }
 
-        const kepuasan = document.getElementById("kepuasan");
-        const tutor = document.getElementById("tutor");
-        const siswa_berhasil = document.getElementById("siswa_berhasil");
-        const layanan_kota = document.getElementById("layanan_kota");
+
+        /* ========================================
+           2. ANIMATED COUNTER
+        ======================================== */
+
+        function animateValue(obj, start, end, duration) {
+
+            if (!obj) return;
+
+            let startTimestamp = null;
+
+            const step = (timestamp) => {
+
+                if (!startTimestamp) {
+                    startTimestamp = timestamp;
+                }
+
+                const progress = Math.min(
+                    (timestamp - startTimestamp) / duration,
+                    1
+                );
+
+                obj.textContent = Math.floor(
+                    progress * (end - start) + start
+                );
+
+                if (progress < 1) {
+
+                    window.requestAnimationFrame(step);
+
+                }
+
+            };
+
+            window.requestAnimationFrame(step);
+
+        }
+
+
+        const kepuasan = document.getElementById('kepuasan');
+
+        const tutor = document.getElementById('tutor');
+
+        const siswaBerhasil = document.getElementById('siswa_berhasil');
+
+        const layananKota = document.getElementById('layanan_kota');
+
+
         animateValue(kepuasan, 0, 9, 1500);
+
         animateValue(tutor, 0, 5000, 4000);
-        animateValue(siswa_berhasil, 0, 90, 3000);
-        animateValue(layanan_kota, 0, 99, 3000);
+
+        animateValue(siswaBerhasil, 0, 90, 3000);
+
+        animateValue(layananKota, 0, 99, 3000);
+
+
+        /* ========================================
+           3. FAQ ACCORDION
+        ======================================== */
 
         document.querySelectorAll('.faq-section').forEach((section) => {
+
             const items = Array.from(
                 section.querySelectorAll('.faq-section-item')
             );
 
             items.forEach((item) => {
-                const button = item.querySelector('.faq-section-question');
+
+                const button = item.querySelector(
+                    '.faq-section-question'
+                );
+
                 if (!button) return;
+
                 button.setAttribute(
                     'aria-expanded',
                     item.classList.contains('active') ? 'true' : 'false'
                 );
 
+
                 button.addEventListener('click', () => {
+
                     const shouldOpen = !item.classList.contains('active');
+
                     items.forEach((otherItem) => {
+
                         otherItem.classList.remove('active');
+
                         const otherButton = otherItem.querySelector(
                             '.faq-section-question'
                         );
+
                         if (otherButton) {
-                            otherButton.setAttribute('aria-expanded', 'false');
+
+                            otherButton.setAttribute(
+                                'aria-expanded',
+                                'false'
+                            );
+
                         }
+
                     });
+
 
                     if (shouldOpen) {
+
                         item.classList.add('active');
+
                         button.setAttribute('aria-expanded', 'true');
+
                     }
+
                 });
+
             });
+
         });
-    </script>
-    <script>
 
-        // Gallery Pagination
-            
-        document.addEventListener('DOMContentLoaded', function () {
 
-            const source = document.getElementById('gallerySource');
-            const pagesContainer = document.getElementById('galleryPages');
-            const pagination = document.getElementById('galleryPagination');
-            const gallery = document.querySelector('.jlc-gallery-section');
+        /* ========================================
+           4. GALLERY PAGINATION
+        ======================================== */
 
-            if (!source || !pagesContainer || !pagination || !gallery) {
-                console.error('JLC Gallery: Elemen tidak ditemukan.');
-                return;
-            }
+        const source = document.getElementById('gallerySource');
 
-            const items = Array.from(source.querySelectorAll('.gallery-item'));
+        const pagesContainer = document.getElementById('galleryPages');
 
-            let currentPage = 0;
-            let totalPages = 0;
-            let itemsPerPage = 8;
-            let autoSlide = null;
-            let isHovered = false;
-            let isAnimating = false;
+        const pagination = document.getElementById('galleryPagination');
 
-            // Touch swipe variables
-            let touchStartX = 0;
-            let touchStartY = 0;
-            let touchEndX = 0;
-            let touchEndY = 0;
+        const gallery = document.querySelector('.jlc-gallery-section');
 
-            const mobileQuery = window.matchMedia('(max-width: 767px)');
 
-            function updateDots() {
-                const dots = pagination.querySelectorAll('.page-dot');
+        if (
+            source &&
+            pagesContainer &&
+            pagination &&
+            gallery
+        ) {
 
-                dots.forEach((dot, index) => {
-                    dot.classList.toggle('active', index === currentPage);
-                });
-            }
+            const items = Array.from(
+                source.querySelectorAll('.gallery-item')
+            );
 
-            function showPage(index, direction = 1) {
+            if (items.length > 0) {
 
-                if (isAnimating || totalPages <= 1) return;
+                let currentPage = 0;
 
-                const pages = Array.from(
-                    pagesContainer.querySelectorAll('.gallery-page')
+                let totalPages = 0;
+
+                let itemsPerPage = 8;
+
+                let autoSlide = null;
+
+                let isHovered = false;
+
+                let isAnimating = false;
+
+
+                const mobileQuery = window.matchMedia(
+                    '(max-width: 767px)'
                 );
 
-                const nextPage = (index + totalPages) % totalPages;
 
-                if (nextPage === currentPage) return;
+                /* ========================================
+                   SET INLINE STYLE WITH IMPORTANT
+                ======================================== */
 
-                isAnimating = true;
+                function setStyle(element, property, value) {
 
-                const current = pages[currentPage];
-                const next = pages[nextPage];
+                    element.style.setProperty(
+                        property,
+                        value,
+                        'important'
+                    );
 
-                const step = direction >= 0 ? 1 : -1;
+                }
 
-                next.style.transform = `translateX(${step * 100}%)`;
-                next.style.display = 'block';
 
-                requestAnimationFrame(() => {
-                    requestAnimationFrame(() => {
+                /* ========================================
+                   UPDATE PAGINATION DOTS
+                ======================================== */
 
-                        pagesContainer.classList.add('is-sliding');
+                function updateDots() {
 
-                        current.style.transform = `translateX(${-step * 100}%)`;
-                        next.style.transform = 'translateX(0)';
+                    const dots = pagination.querySelectorAll('.page-dot');
+
+                    dots.forEach((dot, index) => {
+
+                        dot.classList.toggle(
+                            'active',
+                            index === currentPage
+                        );
+
                     });
-                });
 
-                currentPage = nextPage;
-                updateDots();
+                }
 
-                setTimeout(() => {
 
-                    pages.forEach((page, i) => {
-                        page.style.display = i === currentPage ? 'block' : 'none';
-                        page.style.transform = 'translateX(0)';
-                    });
+                /* ========================================
+                   SHOW PAGE
+                ======================================== */
 
-                    pagesContainer.classList.remove('is-sliding');
+                function showPage(index, direction = 1) {
+
+                    if (isAnimating || totalPages <= 1) return;
+
+                    const pages = Array.from(
+                        pagesContainer.querySelectorAll('.gallery-page')
+                    );
+
+                    const nextPage = (
+                        index + totalPages
+                    ) % totalPages;
+
+                    if (nextPage === currentPage) return;
+
+                    const current = pages[currentPage];
+
+                    const next = pages[nextPage];
+
+                    if (!current || !next) return;
+
+                    isAnimating = true;
+
+                    const step = direction >= 0 ? 1 : -1;
+
+
+                    // PERSIAPKAN HALAMAN BERIKUTNYA
+
+                    setStyle(next, 'display', 'block');
+
+                    setStyle(next, 'transition', 'none');
+
+                    setStyle(
+                        next,
+                        'transform',
+                        `translateX(${step * 100}%)`
+                    );
+
+
+                    // PAKSA BROWSER MEMBACA POSISI AWAL
+
+                    next.offsetWidth;
+
+
+                    // JALANKAN ANIMASI SLIDE
+
+                    setStyle(
+                        current,
+                        'transition',
+                        'transform .65s ease'
+                    );
+
+                    setStyle(
+                        next,
+                        'transition',
+                        'transform .65s ease'
+                    );
+
+                    setStyle(
+                        current,
+                        'transform',
+                        `translateX(${-step * 100}%)`
+                    );
+
+                    setStyle(
+                        next,
+                        'transform',
+                        'translateX(0)'
+                    );
+
+
+                    currentPage = nextPage;
+
+                    updateDots();
+
+
+                    // SELESAIKAN ANIMASI
+
+                    setTimeout(() => {
+
+                        pages.forEach((page, i) => {
+
+                            setStyle(
+                                page,
+                                'display',
+                                i === currentPage ? 'block' : 'none'
+                            );
+
+                            setStyle(
+                                page,
+                                'transform',
+                                'translateX(0)'
+                            );
+
+                            setStyle(
+                                page,
+                                'transition',
+                                'none'
+                            );
+
+                        });
+
+                        isAnimating = false;
+
+                    }, 680);
+
+                }
+
+
+                /* ========================================
+                   STOP AUTO SLIDE
+                ======================================== */
+
+                function stopAutoSlide() {
+
+                    if (autoSlide !== null) {
+
+                        clearInterval(autoSlide);
+
+                        autoSlide = null;
+
+                    }
+
+                }
+
+
+                /* ========================================
+                   START AUTO SLIDE
+                ======================================== */
+
+                function startAutoSlide() {
+
+                    stopAutoSlide();
+
+                    if (isHovered || totalPages <= 1) return;
+
+                    autoSlide = setInterval(() => {
+
+                        showPage(currentPage + 1, 1);
+
+                    }, 4000);
+
+                }
+
+
+                /* ========================================
+                   BUILD GALLERY
+                ======================================== */
+
+                function buildGallery() {
+
+                    stopAutoSlide();
+
                     isAnimating = false;
 
-                }, 680);
-            }
+                    itemsPerPage = mobileQuery.matches ? 6 : 8;
 
-            function stopAutoSlide() {
-                clearInterval(autoSlide);
-                autoSlide = null;
-            }
+                    pagesContainer.innerHTML = '';
 
-            function startAutoSlide() {
+                    pagination.innerHTML = '';
 
-                stopAutoSlide();
+                    totalPages = Math.ceil(
+                        items.length / itemsPerPage
+                    );
 
-                if (isHovered || totalPages <= 1) return;
+                    currentPage = 0;
 
-                autoSlide = setInterval(() => {
-                    showPage(currentPage + 1, 1);
-                }, 4000);
-            }
 
-            function buildGallery() {
+                    // GENERATE SETIAP HALAMAN
 
-                stopAutoSlide();
-                isAnimating = false;
+                    for (let i = 0; i < totalPages; i++) {
 
-                itemsPerPage = mobileQuery.matches ? 6 : 8;
+                        const page = document.createElement('div');
 
-                pagesContainer.innerHTML = '';
-                pagination.innerHTML = '';
+                        page.className = 'gallery-page';
 
-                totalPages = Math.ceil(items.length / itemsPerPage);
-                currentPage = 0;
 
-                for (let i = 0; i < totalPages; i++) {
+                        const grid = document.createElement('div');
 
-                    const page = document.createElement('div');
-                    page.className = 'gallery-page';
+                        grid.className = 'gallery-grid';
 
-                    const grid = document.createElement('div');
-                    grid.className = 'gallery-grid';
 
-                    const start = i * itemsPerPage;
-                    const end = start + itemsPerPage;
+                        const start = i * itemsPerPage;
 
-                    items.slice(start, end).forEach(item => {
-                        grid.appendChild(item);
+                        const end = start + itemsPerPage;
+
+
+                        // MASUKKAN GAMBAR KE HALAMAN
+
+                        items.slice(start, end).forEach((item) => {
+
+                            grid.appendChild(item);
+
+                        });
+
+
+                        page.appendChild(grid);
+
+                        pagesContainer.appendChild(page);
+
+
+                        // BUAT PAGINATION DOT
+
+                        const dot = document.createElement('button');
+
+                        dot.type = 'button';
+
+                        dot.className = 'page-dot';
+
+                        dot.setAttribute(
+                            'aria-label',
+                            'Halaman ' + (i + 1)
+                        );
+
+
+                        dot.addEventListener('click', () => {
+
+                            if (isAnimating) return;
+
+                            const direction =
+                                i > currentPage ? 1 : -1;
+
+                            showPage(i, direction);
+
+                            startAutoSlide();
+
+                        });
+
+
+                        pagination.appendChild(dot);
+
+                    }
+
+
+                    // ATUR TAMPILAN AWAL
+
+                    const pages = pagesContainer.querySelectorAll(
+                        '.gallery-page'
+                    );
+
+                    pages.forEach((page, index) => {
+
+                        setStyle(
+                            page,
+                            'display',
+                            index === 0 ? 'block' : 'none'
+                        );
+
+                        setStyle(
+                            page,
+                            'transform',
+                            'translateX(0)'
+                        );
+
+                        setStyle(
+                            page,
+                            'transition',
+                            'none'
+                        );
+
                     });
 
-                    page.appendChild(grid);
-                    pagesContainer.appendChild(page);
 
-                    const dot = document.createElement('button');
+                    updateDots();
 
-                    dot.type = 'button';
-                    dot.className = 'page-dot';
-                    dot.setAttribute('aria-label', 'Halaman ' + (i + 1));
+                    startAutoSlide();
 
-                    dot.addEventListener('click', () => {
+                }
 
-                        if (isAnimating) return;
 
-                        const direction = i > currentPage ? 1 : -1;
+                /* ========================================
+                   MOBILE TOUCH SWIPE
+                ======================================== */
 
-                        showPage(i, direction);
+                let touchStartX = 0;
+
+                let touchStartY = 0;
+
+
+                pagesContainer.addEventListener(
+                    'touchstart',
+                    function (e) {
+
+                        if (!mobileQuery.matches) return;
+
+                        touchStartX = e.changedTouches[0].screenX;
+
+                        touchStartY = e.changedTouches[0].screenY;
+
+                        stopAutoSlide();
+
+                    },
+                    { passive: true }
+                );
+
+
+                pagesContainer.addEventListener(
+                    'touchend',
+                    function (e) {
+
+                        if (!mobileQuery.matches) return;
+
+                        const touchEndX =
+                            e.changedTouches[0].screenX;
+
+                        const touchEndY =
+                            e.changedTouches[0].screenY;
+
+                        const diffX = touchStartX - touchEndX;
+
+                        const diffY = touchStartY - touchEndY;
+
+
+                        if (
+                            Math.abs(diffX) > 50 &&
+                            Math.abs(diffX) > Math.abs(diffY) &&
+                            !isAnimating
+                        ) {
+
+                            if (diffX > 0) {
+
+                                // SWIPE KIRI: HALAMAN BERIKUTNYA
+
+                                showPage(currentPage + 1, 1);
+
+                            } else {
+
+                                // SWIPE KANAN: HALAMAN SEBELUMNYA
+
+                                showPage(currentPage - 1, -1);
+
+                            }
+
+                        }
+
                         startAutoSlide();
 
-                    });
+                    },
+                    { passive: true }
+                );
 
-                    pagination.appendChild(dot);
-                }
 
-                const pages = pagesContainer.querySelectorAll('.gallery-page');
+                /* ========================================
+                   TOUCH CANCEL
+                ======================================== */
 
-                pages.forEach((page, index) => {
-                    page.style.display = index === 0 ? 'block' : 'none';
-                    page.style.transform = 'translateX(0)';
+                pagesContainer.addEventListener(
+                    'touchcancel',
+                    function () {
+
+                        startAutoSlide();
+
+                    },
+                    { passive: true }
+                );
+
+
+                /* ========================================
+                   PAUSE ON HOVER
+                ======================================== */
+
+                gallery.addEventListener('mouseenter', () => {
+
+                    isHovered = true;
+
+                    stopAutoSlide();
+
                 });
 
-                updateDots();
-                startAutoSlide();
-            }
 
-            // Mobile Touch Swipe
-            pagesContainer.addEventListener('touchstart', function (e) {
+                gallery.addEventListener('mouseleave', () => {
 
-                if (!mobileQuery.matches) return;
+                    isHovered = false;
 
-                touchStartX = e.changedTouches[0].screenX;
-                touchStartY = e.changedTouches[0].screenY;
+                    startAutoSlide();
 
-                stopAutoSlide();
+                });
 
-            }, { passive: true });
 
-            pagesContainer.addEventListener('touchend', function (e) {
+                /* ========================================
+                   RESPONSIVE GALLERY
+                ======================================== */
 
-                if (!mobileQuery.matches) return;
+                if (mobileQuery.addEventListener) {
 
-                touchEndX = e.changedTouches[0].screenX;
-                touchEndY = e.changedTouches[0].screenY;
+                    mobileQuery.addEventListener(
+                        'change',
+                        buildGallery
+                    );
 
-                const diffX = touchStartX - touchEndX;
-                const diffY = touchStartY - touchEndY;
+                } else {
 
-                // Deteksi swipe horizontal
-                if (
-                    Math.abs(diffX) > 50 &&
-                    Math.abs(diffX) > Math.abs(diffY) &&
-                    !isAnimating
-                ) {
+                    mobileQuery.addListener(buildGallery);
 
-                    if (diffX > 0) {
-                        // Swipe kiri: halaman berikutnya
-                        showPage(currentPage + 1, 1);
-                    } else {
-                        // Swipe kanan: halaman sebelumnya
-                        showPage(currentPage - 1, -1);
-                    }
                 }
 
-                startAutoSlide();
 
-            }, { passive: true });
+                /* ========================================
+                   INITIALIZE GALLERY
+                ======================================== */
 
-            pagesContainer.addEventListener('touchcancel', function () {
-                startAutoSlide();
-            }, { passive: true });
+                buildGallery();
 
-            gallery.addEventListener('mouseenter', () => {
-                isHovered = true;
-                stopAutoSlide();
-            });
-
-            gallery.addEventListener('mouseleave', () => {
-                isHovered = false;
-                startAutoSlide();
-            });
-
-            if (mobileQuery.addEventListener) {
-                mobileQuery.addEventListener('change', buildGallery);
             } else {
-                mobileQuery.addListener(buildGallery);
+
+                console.warn(
+                    'JLC Gallery: Tidak ada gambar ditemukan.'
+                );
+
             }
 
-            buildGallery();
+        }
 
-        });
+    }
+
+
+    /* ========================================
+       DOM READY
+    ======================================== */
+
+    if (document.readyState === 'loading') {
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            initializeJLC
+        );
+
+    } else {
+
+        initializeJLC();
+
+    }
+
+})();
 
 </script>
+
 
 </body>
 
